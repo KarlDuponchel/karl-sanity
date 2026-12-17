@@ -3,6 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {komastudioTypes} from './schemaTypes/komastudio'
+import {ouvrirApercu} from './schemaTypes/komastudio/actions/ouvrirApercu'
 import {ID_REGLAGES, structureKomastudio} from './structure'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID!
@@ -44,12 +45,15 @@ export default defineConfig([
 
     document: {
       // Ni duplication ni suppression pour le document unique.
-      actions: (actions, {schemaType}) =>
-        schemaType === 'blogSettings'
-          ? actions.filter(
-              ({action}) => action !== 'duplicate' && action !== 'delete' && action !== 'unpublish',
-            )
-          : actions,
+      actions: (actions, {schemaType}) => {
+        if (schemaType === 'blogSettings') {
+          return actions.filter(
+            ({action}) => action !== 'duplicate' && action !== 'delete' && action !== 'unpublish',
+          )
+        }
+        // Chaque article peut être relu sur le site avant publication.
+        return schemaType === 'post' ? [...actions, ouvrirApercu] : actions
+      },
       newDocumentOptions: (options) =>
         options.filter(
           (option) => option.templateId !== ID_REGLAGES && option.templateId !== 'blogSettings',

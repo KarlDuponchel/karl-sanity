@@ -21,6 +21,14 @@ npx sanity dataset import seed/komastudio.ndjson komastudio --missing
 
 `--missing` n'écrase aucun document existant. Après l'import, compléter la fiche auteur dans le Studio (photo, présentation courte, présentation) : elle est signalée incomplète tant que ce n'est pas fait.
 
+## Aperçu d'un brouillon
+
+Dans le menu d'actions d'un article (à côté de « Publier »), « Ouvrir l'aperçu » affiche le brouillon sur le site, avec le gabarit réel et la liste des points à corriger.
+
+- Le lien est valable **une heure**. Il peut être transmis à un relecteur ; passé ce délai il renvoie une page introuvable.
+- Le Studio ne contient aucun secret : l'action enregistre un document `previewAccess` (identifiant `apercu.<clé>`), que le site vérifie avec son jeton en lecture seule. Les documents expirés sont supprimés à chaque nouvelle ouverture.
+- L'adresse du site vient de `SANITY_STUDIO_KOMASTUDIO_SITE_URL` (par défaut `https://www.komastudio.fr`).
+
 ## Fiche pour l'automatisation de rédaction
 
 Jeu de données : `komastudio`. Type : `post`. **Créer un brouillon, ne jamais publier.**
