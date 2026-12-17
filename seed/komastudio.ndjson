@@ -1,0 +1,23 @@
+{"_id": "category-creation-de-site", "_type": "category", "title": "Création de site", "slug": {"_type": "slug", "current": "creation-de-site"}, "description": "Ce qu'il faut savoir avant de faire créer ou refaire un site : budget, délais, contenus à préparer, choix techniques. Des repères concrets pour les TPE, les commerçants et les indépendants de Rouen et de Normandie.", "relatedService": "site-vitrine"}
+{"_id": "category-e-commerce", "_type": "category", "title": "E-commerce", "slug": {"_type": "slug", "current": "e-commerce"}, "description": "Vendre en ligne quand on est commerçant ou artisan : choix de la solution, paiement, livraison, obligations d'information. Des comparaisons posées, sans parti pris pour un outil.", "relatedService": "e-commerce"}
+{"_id": "category-referencement-local", "_type": "category", "title": "Référencement local", "slug": {"_type": "slug", "current": "referencement-local"}, "description": "Être trouvé par les clients de son secteur : fiche d'établissement Google, recherche locale, contenus utiles, et ce que changent les réponses des moteurs d'intelligence artificielle.", "relatedService": "referencement-seo"}
+{"_id": "category-hebergement-et-maintenance", "_type": "category", "title": "Hébergement et maintenance", "slug": {"_type": "slug", "current": "hebergement-et-maintenance"}, "description": "Ce qui se passe après la mise en ligne : hébergement, mises à jour, sauvegardes, sécurité, supervision. Pour comprendre ce que couvre un contrat de maintenance et ce qu'il ne couvre pas.", "relatedService": "hebergement-maintenance"}
+{"_id": "category-automatisation", "_type": "category", "title": "Automatisation", "slug": {"_type": "slug", "current": "automatisation"}, "description": "Gagner du temps sur les tâches répétitives : devis, relances, prises de rendez-vous, synchronisation entre outils. Des cas d'usage à la portée d'une petite structure, avec leurs limites.", "relatedService": "automatisation"}
+{"_id": "tag-rouen", "_type": "tag", "title": "Rouen", "slug": {"_type": "slug", "current": "rouen"}}
+{"_id": "tag-normandie", "_type": "tag", "title": "Normandie", "slug": {"_type": "slug", "current": "normandie"}}
+{"_id": "tag-tpe-et-pme", "_type": "tag", "title": "TPE et PME", "slug": {"_type": "slug", "current": "tpe-et-pme"}}
+{"_id": "tag-commerce-local", "_type": "tag", "title": "Commerce local", "slug": {"_type": "slug", "current": "commerce-local"}}
+{"_id": "tag-artisans", "_type": "tag", "title": "Artisans", "slug": {"_type": "slug", "current": "artisans"}}
+{"_id": "tag-independants", "_type": "tag", "title": "Indépendants", "slug": {"_type": "slug", "current": "independants"}}
+{"_id": "tag-budget-et-devis", "_type": "tag", "title": "Budget et devis", "slug": {"_type": "slug", "current": "budget-et-devis"}}
+{"_id": "tag-wordpress", "_type": "tag", "title": "WordPress", "slug": {"_type": "slug", "current": "wordpress"}}
+{"_id": "tag-boutique-en-ligne", "_type": "tag", "title": "Boutique en ligne", "slug": {"_type": "slug", "current": "boutique-en-ligne"}}
+{"_id": "tag-fiche-google", "_type": "tag", "title": "Fiche Google", "slug": {"_type": "slug", "current": "fiche-google"}}
+{"_id": "tag-recherche-et-ia", "_type": "tag", "title": "Recherche et IA", "slug": {"_type": "slug", "current": "recherche-et-ia"}}
+{"_id": "tag-performance", "_type": "tag", "title": "Performance", "slug": {"_type": "slug", "current": "performance"}}
+{"_id": "tag-securite", "_type": "tag", "title": "Sécurité", "slug": {"_type": "slug", "current": "securite"}}
+{"_id": "tag-accessibilite", "_type": "tag", "title": "Accessibilité", "slug": {"_type": "slug", "current": "accessibilite"}}
+{"_id": "tag-donnees-personnelles", "_type": "tag", "title": "Données personnelles", "slug": {"_type": "slug", "current": "donnees-personnelles"}}
+{"_id": "tag-refonte-de-site", "_type": "tag", "title": "Refonte de site", "slug": {"_type": "slug", "current": "refonte-de-site"}}
+{"_id": "blogSettings", "_type": "blogSettings", "title": "Le blog de Koma Studio", "description": "Des réponses concrètes aux questions des TPE, commerçants et indépendants de Rouen et de Normandie avant de créer ou de faire évoluer leur site.", "endCallTitle": "Un projet de ce type ?", "endCallText": "Le studio étudie votre demande et vous répond avec une proposition chiffrée. Le premier échange est sans engagement."}
+{"_id": "author-karl-duponchel", "_type": "author", "name": "Karl Duponchel", "slug": {"_type": "slug", "current": "karl-duponchel"}, "role": "Fondateur de Koma Studio"}

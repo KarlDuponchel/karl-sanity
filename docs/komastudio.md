@@ -2,10 +2,10 @@
 
 Le Studio gère deux blogs, chacun dans son espace de travail :
 
-| Espace | Adresse dans le Studio | Jeu de données | Types |
-| --- | --- | --- | --- |
-| Portfolio | `/portfolio` | `portfolio` | `schemaTypes/blog/` |
-| Koma Studio | `/komastudio` | `komastudio` | `schemaTypes/komastudio/` |
+| Espace      | Adresse dans le Studio | Jeu de données | Types                     |
+| ----------- | ---------------------- | -------------- | ------------------------- |
+| Portfolio   | `/portfolio`           | `portfolio`    | `schemaTypes/blog/`       |
+| Koma Studio | `/komastudio`          | `komastudio`   | `schemaTypes/komastudio/` |
 
 Les deux jeux de types sont indépendants : modifier l'un ne change rien à l'autre. Le cahier des charges du blog Koma Studio est dans le dépôt du site (`frontend/docs/cahier-des-charges-blog.md`).
 
@@ -25,23 +25,23 @@ npx sanity dataset import seed/komastudio.ndjson komastudio --missing
 
 Jeu de données : `komastudio`. Type : `post`. **Créer un brouillon, ne jamais publier.**
 
-| Champ | Type | Règle |
-| --- | --- | --- |
-| `title` | texte | obligatoire, 70 caractères au plus |
-| `slug.current` | slug | obligatoire ; minuscules, chiffres, tirets ; interdits : `page`, `categorie`, `auteur`, `recherche`, `apercu`, `rss.xml` |
-| `excerpt` | texte | obligatoire, 200 caractères au plus |
-| `coverImage` | image | obligatoire, avec `coverImage.alt` obligatoire |
-| `body` | tableau de blocs | voir plus bas |
-| `author` | référence | `author-karl-duponchel` |
-| `category` | référence | **une** catégorie existante (liste plus bas) |
-| `tags` | références | 0 à 5 tags **existants** ; ne jamais en créer |
-| `relatedServices` | tableau de textes | 1 ou 2 parmi : `site-vitrine`, `e-commerce`, `developpement-sur-mesure`, `automatisation`, `hebergement-maintenance`, `referencement-seo` |
-| `publishedAt` | date et heure | obligatoire |
-| `faq` | tableau `{question, answer}` | facultatif ; 2 à 8 entrées |
-| `sources` | tableau `{label, url, consultedAt}` | obligatoire dès qu'un chiffre ou un fait externe est cité |
-| `seo.title` | texte | facultatif, 46 caractères au plus |
-| `seo.description` | texte | facultatif, 155 caractères au plus |
-| `language` | texte | `fr` |
+| Champ             | Type                                | Règle                                                                                                                                     |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`           | texte                               | obligatoire, 70 caractères au plus                                                                                                        |
+| `slug.current`    | slug                                | obligatoire ; minuscules, chiffres, tirets ; interdits : `page`, `categorie`, `auteur`, `recherche`, `apercu`, `rss.xml`                  |
+| `excerpt`         | texte                               | obligatoire, 200 caractères au plus                                                                                                       |
+| `coverImage`      | image                               | obligatoire, avec `coverImage.alt` obligatoire                                                                                            |
+| `body`            | tableau de blocs                    | voir plus bas                                                                                                                             |
+| `author`          | référence                           | `author-karl-duponchel`                                                                                                                   |
+| `category`        | référence                           | **une** catégorie existante (liste plus bas)                                                                                              |
+| `tags`            | références                          | 0 à 5 tags **existants** ; ne jamais en créer                                                                                             |
+| `relatedServices` | tableau de textes                   | 1 ou 2 parmi : `site-vitrine`, `e-commerce`, `developpement-sur-mesure`, `automatisation`, `hebergement-maintenance`, `referencement-seo` |
+| `publishedAt`     | date et heure                       | obligatoire                                                                                                                               |
+| `faq`             | tableau `{question, answer}`        | facultatif ; 2 à 8 entrées                                                                                                                |
+| `sources`         | tableau `{label, url, consultedAt}` | obligatoire dès qu'un chiffre ou un fait externe est cité                                                                                 |
+| `seo.title`       | texte                               | facultatif, 46 caractères au plus                                                                                                         |
+| `seo.description` | texte                               | facultatif, 155 caractères au plus                                                                                                        |
+| `language`        | texte                               | `fr`                                                                                                                                      |
 
 Ne pas remplir : `updatedAt`, `relatedPosts`, `seo.canonical`, `seo.noindex`.
 
@@ -66,10 +66,10 @@ Publier d'abord un document « Redirection » de l'ancienne adresse vers la nouv
 
 ## Variables d'environnement
 
-| Variable | Rôle | Défaut |
-| --- | --- | --- |
-| `SANITY_STUDIO_PROJECT_ID` | projet Sanity | — |
-| `SANITY_STUDIO_DATASET` | jeu de l'espace Portfolio | `portfolio` |
+| Variable                           | Rôle                        | Défaut       |
+| ---------------------------------- | --------------------------- | ------------ |
+| `SANITY_STUDIO_PROJECT_ID`         | projet Sanity               | —            |
+| `SANITY_STUDIO_DATASET`            | jeu de l'espace Portfolio   | `portfolio`  |
 | `SANITY_STUDIO_KOMASTUDIO_DATASET` | jeu de l'espace Koma Studio | `komastudio` |
 
 Aucune variable nouvelle n'est à ajouter dans Dokploy si les valeurs par défaut conviennent.
