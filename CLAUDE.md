@@ -257,3 +257,7 @@ const query = `*[_type == "post" && featured == true]{
 - [ ] Configurer la validation avancée des champs
 - [ ] Documenter les schemas author et category
 - [ ] Ajouter tests (si nécessaire)
+
+## Espace de travail « Koma Studio »
+
+Depuis décembre 2026, le Studio a deux espaces de travail : `Portfolio` (jeu `portfolio`, types de `schemaTypes/blog/`) et `Koma Studio` (jeu `komastudio`, types de `schemaTypes/komastudio/`). Les deux jeux de types sont indépendants. Voir `docs/komastudio.md`.

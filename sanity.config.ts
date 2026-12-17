@@ -2,17 +2,58 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
+import {komastudioTypes} from './schemaTypes/komastudio'
+import {ID_REGLAGES, structureKomastudio} from './structure'
 
-export default defineConfig({
-  name: 'default',
-  title: 'karlduponchel',
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID!
 
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
-  dataset: process.env.SANITY_STUDIO_DATASET || 'portfolio',
+/**
+ * Deux espaces de travail, un par site, chacun sur son jeu de données et avec ses propres types.
+ * Modifier l'un ne touche pas l'autre.
+ */
+export default defineConfig([
+  {
+    name: 'default',
+    title: 'Portfolio',
+    basePath: '/portfolio',
 
-  plugins: [structureTool({}), visionTool()],
+    projectId,
+    dataset: process.env.SANITY_STUDIO_DATASET || 'portfolio',
 
-  schema: {
-    types: schemaTypes,
+    plugins: [structureTool({}), visionTool()],
+
+    schema: {
+      types: schemaTypes,
+    },
   },
-})
+  {
+    name: 'komastudio',
+    title: 'Koma Studio',
+    basePath: '/komastudio',
+
+    projectId,
+    dataset: process.env.SANITY_STUDIO_KOMASTUDIO_DATASET || 'komastudio',
+
+    plugins: [structureTool({structure: structureKomastudio}), visionTool()],
+
+    schema: {
+      types: komastudioTypes,
+      // « Réglages du blog » est un document unique : on ne le propose pas dans « Nouveau document ».
+      templates: (modeles) => modeles.filter((modele) => modele.schemaType !== 'blogSettings'),
+    },
+
+    document: {
+      // Ni duplication ni suppression pour le document unique.
+      actions: (actions, {schemaType}) =>
+        schemaType === 'blogSettings'
+          ? actions.filter(
+              ({action}) => action !== 'duplicate' && action !== 'delete' && action !== 'unpublish',
+            )
+          : actions,
+      newDocumentOptions: (options) =>
+        options.filter(
+          (option) => option.templateId !== ID_REGLAGES && option.templateId !== 'blogSettings',
+        ),
+    },
+  },
+])
